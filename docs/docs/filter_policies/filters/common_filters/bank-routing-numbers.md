@@ -3,7 +3,8 @@
 ## Filter
 
 This filter identifies bank routing numbers (ABA routing transit numbers) such as `111000025` in text. Identified
-routing numbers must pass checksum validation.
+routing numbers must pass checksum validation and start with `00` to `12`, `21` to `32`, `61` to `72`, or `80`. A
+number of all zeros is not identified.
 
 ### Required Parameters
 

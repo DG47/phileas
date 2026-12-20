@@ -171,7 +171,8 @@ public final class FilterCases {
             )),
 
             new FilterSpec("bank-routing-number", "bankRoutingNumber", FilterType.BANK_ROUTING_NUMBER, "routing number", List.of(
-                    Form.of("aba", "011000015")
+                    Form.of("aba", "011000015"),
+                    Form.notRedacted("unassigned-prefix", "990000013")
             )),
 
             new FilterSpec("bitcoin-address", "bitcoinAddress", FilterType.BITCOIN_ADDRESS, "bitcoin", List.of(

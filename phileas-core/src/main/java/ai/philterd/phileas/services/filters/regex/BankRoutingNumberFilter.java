@@ -64,7 +64,12 @@ public class BankRoutingNumberFilter extends RegexFilter {
                     7 * (Character.getNumericValue(digits.charAt(1)) + Character.getNumericValue(digits.charAt(4)) + Character.getNumericValue(digits.charAt(7))) +
                     1 * (Character.getNumericValue(digits.charAt(2)) + Character.getNumericValue(digits.charAt(5)) + Character.getNumericValue(digits.charAt(8)))) % 10;
 
-            if(checksum == 0) {
+            // 00 is the U.S. Government, 01 to 12 the Federal Reserve districts, 21 to 32 thrift institutions,
+            // 61 to 72 electronic transactions, and 80 traveler's checks.
+            final int prefix = Integer.parseInt(digits.substring(0, 2));
+            final boolean validPrefix = prefix <= 12 || (prefix >= 21 && prefix <= 32) || (prefix >= 61 && prefix <= 72) || prefix == 80;
+
+            if(checksum == 0 && validPrefix && !digits.equals("000000000")) {
                 validSpans.add(span);
             }
 
